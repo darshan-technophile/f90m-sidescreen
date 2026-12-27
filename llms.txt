@@ -1,8 +1,8 @@
 # F90M SideScreen
 
-> Use a Jio F90M (KaiOS 2.5 / GerdaOS, 240x320) as a second monitor for a
-> Linux PC (Zorin OS), mirror the PC screen on the phone, or mirror the
-> phone screen back to the PC over USB/adb.
+> Use a Jio F90M running GerdaOS (KaiOS 2.5, 240x320) as a second monitor
+> for any Linux PC, mirror the PC screen on the phone, or mirror the phone
+> screen back to the PC over USB/adb. Hardware-verified on a real F90M.
 
 - Phone app: `sidescreen/` — strict ES5 KaiOS packaged app, keypad mouse
   control, GerdaPKG/OmniSD packaging via `scripts/package.sh`.
@@ -10,7 +10,7 @@
   PIN-gated LAN streaming. ffmpeg x11grab capture, xrandr virtual output
   or headless Xvfb desktop for extend mode, xdotool input injection,
   adb screencap/framebuffer phone mirror.
-- Install PC deps: `scripts/install-zorin.sh`. Run:
+- Install PC deps: `scripts/install-linux.sh` (apt/dnf/pacman). Run:
   `python3 server/sidescreen.py --mode extend`.
 - Tests: `python3 -m unittest discover -s tests -v`.
 - Author: Darshan (github.com/darshan-technophile). MIT.

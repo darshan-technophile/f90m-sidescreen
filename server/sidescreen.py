@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F90M SideScreen companion server (runs on the PC, Zorin OS / Linux).
+"""F90M SideScreen companion server (runs on any Linux PC).
 
 Turns a Jio F90M (KaiOS 2.5 / GerdaOS, 240x320) into:
 
@@ -625,7 +625,7 @@ class VirtualDisplay(object):
                 return False
         elif sess != "x11":
             self.note = ("session is %s, xrandr route needs Xorg "
-                         "(login gear: 'Zorin on Xorg')" % sess)
+                         "(pick an Xorg session at the login screen)" % sess)
             log("extend: %s; using Xvfb desktop" % self.note)
         return self._try_xvfb()
 
@@ -1005,8 +1005,8 @@ class Controller(object):
             return StillSource(self.buf, grab, vw, vh, self.fit,
                                self.quality, self.fps, label)
         raise RuntimeError(
-            "no capture route for session '%s'. On Zorin, log in with "
-            "'Zorin on Xorg' for full mirror+extend, or install "
+            "no capture route for session '%s'. Log in with an Xorg "
+            "session for full mirror+extend, or install "
             "gnome-screenshot for Wayland mirror stills." % self.session)
 
     def _restart_source(self):
@@ -1453,7 +1453,7 @@ def main(argv=None):
     if controller.session == "wayland":
         print("  Note: Wayland session. Mirror uses screenshot stills and")
         print("  extend uses a headless Xvfb desktop. For a true draggable")
-        print("  second monitor, log in with 'Zorin on Xorg'.")
+        print("  second monitor, log in with an Xorg session.")
     print("  Ctrl+C to stop (virtual display is torn down cleanly).")
     print("")
 

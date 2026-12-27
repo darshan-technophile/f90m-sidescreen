@@ -1,8 +1,11 @@
 # F90M SideScreen
 
-Use a Jio F90M (KaiOS 2.5 / GerdaOS, 240×320) as a **second monitor** for a
-Linux PC (built for Zorin OS), **mirror** the PC screen on the phone, or
+Use a Jio F90M running **GerdaOS** (KaiOS 2.5, 240×320) as a **second
+monitor** for any Linux PC, **mirror** the PC screen on the phone, or
 mirror the phone's own screen back to the PC over USB.
+
+**Hardware-verified** on a real Jio F90M (GerdaOS) + Linux PC: extend
+with draggable windows, mirror, and keypad mouse control all work.
 
 **Repo:** https://github.com/darshan-technophile/f90m-sidescreen
 
@@ -17,7 +20,7 @@ mirror the phone's own screen back to the PC over USB.
 screen and phone frame are UI renders at the F90M's 240×320.*
 
 Keywords: JioPhone, Jio F90M, KaiOS, GerdaOS, second monitor, screen
-mirroring, virtual display, xrandr, Xvfb, Linux, Zorin OS, keypad phone,
+mirroring, virtual display, xrandr, Xvfb, Linux, keypad phone,
 BananaHackers, GerdaPKG, OmniSD.
 
 ## Modes
@@ -33,10 +36,10 @@ actually usable, not just viewable.
 
 ## Setup
 
-**PC (Zorin OS):**
+**PC (any Linux):**
 
 ```bash
-bash scripts/install-zorin.sh
+bash scripts/install-linux.sh
 python3 server/sidescreen.py --mode extend
 ```
 
@@ -44,9 +47,10 @@ It prints the address and a 4-digit PIN, e.g.
 `http://192.168.1.50:8090` / PIN `4242`. A dashboard with mode buttons,
 app launchers and both screen previews is at `http://127.0.0.1:8090/`.
 
-> **Xorg vs Wayland:** for a true draggable second monitor, log out and pick
-> **"Zorin on Xorg"** at the login gear. On Wayland everything still works,
-> but EXTEND is the Xvfb desktop and MIRROR is screenshot stills.
+> **Xorg vs Wayland:** for a true draggable second monitor, use an Xorg
+> session (pick it at the login screen's session menu). On Wayland
+> everything still works, but EXTEND is the Xvfb desktop and MIRROR is
+> screenshot stills.
 
 **Phone:** install `dist/f90m-sidescreen-gerdapkg.zip` with GerdaPKG /
 OmniSD (same as F90M Deck), open **SideScreen**, enter the address + PIN,
@@ -93,8 +97,8 @@ monitor/clock), not arbitrary commands.
 
 ## Troubleshooting
 
-- **"Cannot reach the PC"** — same Wi-Fi? Companion running? Zorin
-  firewall (`ufw`) allowing 8090? Try the address from the terminal output,
+- **"Cannot reach the PC"** — same Wi-Fi? Companion running? Firewall
+  (`ufw`/`firewalld`) allowing 8090? Try the address from the terminal output,
   not a guessed one.
 - **EXTEND fell back to Xvfb on Xorg** — no disconnected output could be
   forced (some drivers refuse). The dashboard/status `virtual.note` says
@@ -114,7 +118,7 @@ monitor/clock), not arbitrary commands.
   (GNOME Terminal, Nautilus, Firefox) forward to their running copy.
   Fixed in v0.1.1 with a private D-Bus session for the virtual desktop,
   per-app flags, and xterm as the default terminal preset. Make sure
-  `xterm` and `dbus-x11` are installed (`scripts/install-zorin.sh`).
+  `xterm` and `dbus-x11` are installed (`scripts/install-linux.sh`).
 - **Window tiles/snaps back to the main screen** — GNOME edge-tiling
   grabs it at the edge, and/or the window is bigger than the 640×480
   phone monitor so Mutter pulls it back. Fixes, any combination:
@@ -154,9 +158,9 @@ rotation, Xvfb extend mode, input degradation without xdotool).
 
 ## Status
 
-v0.1.3. Verified in a VM: full server + phone-UI flow against a test
-pattern, Xvfb virtual desktop capture, packaging. **Not yet verified on a
-real F90M or a real Zorin desktop** — xrandr virtual-output forcing and
-adb phone mirroring especially need hardware confirmation.
+v0.1.3. **Hardware-verified on a real Jio F90M running GerdaOS** paired
+with a Linux PC — extend (draggable xrandr virtual monitor), mirror and
+keypad control confirmed working. The adb phone→PC mirror remains
+experimental.
 
 MIT © 2026 Darshan

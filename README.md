@@ -12,8 +12,9 @@ mirror the phone's own screen back to the PC over USB.
 
 ![PC dashboard](docs/screenshots/dashboard.svg)
 
-*Screenshots are preview renders of the real UI (extend frame is a mock
-desktop); the app itself runs on the F90M's 240×320 screen.*
+*Phone screenshots show real frames captured from a Linux desktop
+(XFCE on an InstaBox machine running the companion server); connect
+screen and phone frame are UI renders at the F90M's 240×320.*
 
 Keywords: JioPhone, Jio F90M, KaiOS, GerdaOS, second monitor, screen
 mirroring, virtual display, xrandr, Xvfb, Linux, Zorin OS, keypad phone,
